@@ -2,14 +2,14 @@ name: ocr-service
 
 services:
   ocr-service:
-    image: ${CREW_IMAGE:?CREW_IMAGE is set by crew}
+    image: ${KEEPER_IMAGE:?KEEPER_IMAGE is set by crew}
     build:
       context: .
       dockerfile: Dockerfile
     command: ["serve", "--port", "8100"]
     ports:
       - "127.0.0.1:18100:8100"
-    env_file: ${CREW_SECRETS:?CREW_SECRETS is set by crew}/ocr-service.env
+    env_file: ${KEEPER_SECRETS:?KEEPER_SECRETS is set by crew}/ocr-service.env
     extra_hosts:
       - "host.docker.internal:host-gateway"
     init: true
